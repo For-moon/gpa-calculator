@@ -80,7 +80,7 @@ VITE_R2_WORKER_URL=https://gpa-calculator-r2.<subdomain-cua-ban>.workers.dev
 VITE_R2_SYNC_TOKEN=chuoi_bi_mat_ban_da_dat_o_buoc_2
 ```
 
-### Cách B: Điền trực tiếp vào `src/r2.config.ts` (tiện lợi khi đóng gói bản riêng tư cố định)
+### Cách B: Điền trực tiếp vào `src/r2.config.ts` (tiện lợi khi đóng gói bản riêng tư cố định không push public)
 
 Mở tệp `src/r2.config.ts` và thay hai giá trị mặc định:
 
@@ -90,6 +90,18 @@ export const R2_CONFIG: R2Config = {
   syncToken: (import.meta.env.VITE_R2_SYNC_TOKEN || 'chuoi_bi_mat_ban_da_dat_o_buoc_2').trim(),
 };
 ```
+
+### Cách C: Deploy lên GitHub Pages qua GitHub Actions Secrets (giữ `src/r2.config.ts` sạch trên Git)
+
+Dự án đã có sẵn `.github/workflows/deploy.yml` tự động nhận hai secret lúc build (`npm run build`):
+
+1. Vào repo trên GitHub → **Settings → Secrets and variables → Actions → New repository secret** và thêm 2 secret:
+   - `VITE_R2_WORKER_URL`: URL Worker ở Bước 3 (ví dụ `https://gpa-calculator-r2.<subdomain>.workers.dev`)
+   - `VITE_R2_SYNC_TOKEN`: mã bí mật ở Bước 2
+2. Vào **Settings → Pages → Source**, chọn **GitHub Actions**.
+3. Đẩy code lên nhánh `main` (hoặc bấm **Run workflow** trong tab **Actions**).
+
+> **Lưu ý:** Nếu dùng repo **Public** trên GitHub Free, đường link GitHub Pages vẫn hiển thị công khai trên trang repo. Để giữ kín hoàn toàn cho 2 người, hãy dùng repo **Private** (với GitHub Pro / Student Pack) hoặc host trên **Cloudflare Pages**.
 
 Sau khi lưu cấu hình:
 
