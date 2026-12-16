@@ -683,7 +683,7 @@ export function CourseCard({
                 onClick={() => actions.addComponent(semesterId, course.id)}
               >
                 <Plus size={14} aria-hidden="true" />
-                <span>+ Thêm thành phần</span>
+                <span>Thêm thành phần</span>
               </button>
             </div>
           </div>
