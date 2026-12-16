@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env*
+.wrangler/
+worker/node_modules/
+worker/dist/
+.DS_Store

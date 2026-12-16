@@ -1,0 +1,10 @@
+name = "gpa-calculator-r2"
+main = "src/index.ts"
+compatibility_date = "2025-12-01"
+
+[vars]
+ALLOWED_ORIGIN = "*"
+
+[[r2_buckets]]
+binding = "GPA_BUCKET"
+bucket_name = "gpa-calculator-data"
