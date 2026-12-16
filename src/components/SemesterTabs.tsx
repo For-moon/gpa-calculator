@@ -218,7 +218,7 @@ export function SemesterTabs() {
 
         <button type="button" className="btn btn-sm" onClick={openAddForm}>
           <Plus size={14} aria-hidden="true" />
-          <span>+ Thêm kỳ</span>
+          <span>Thêm kỳ</span>
         </button>
       </div>
 
@@ -300,7 +300,7 @@ export function SemesterTabs() {
             autoFocus
           />
           <button type="submit" className="btn btn-sm btn-primary">
-            {inlineMode === 'add' ? 'Thêm kỳ' : 'Lưu tên'}
+            {inlineMode === 'add' ? 'Tạo kỳ' : 'Lưu tên'}
           </button>
           <button
             type="button"

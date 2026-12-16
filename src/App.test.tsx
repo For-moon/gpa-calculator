@@ -36,7 +36,7 @@ describe('App end-to-end dashboard', () => {
     );
     expect(screen.getByText('Chưa có học kỳ nào')).toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: /\+ Thêm học kỳ đầu tiên/i }),
+      screen.getByRole('button', { name: /Thêm học kỳ đầu tiên/i }),
     ).toBeInTheDocument();
 
     // Load sample data
@@ -117,7 +117,7 @@ describe('App end-to-end dashboard', () => {
     );
 
     // Create a new profile via TopBar and switch back
-    await user.click(screen.getByRole('button', { name: /\+ Hồ sơ mới/i }));
+    await user.click(screen.getByRole('button', { name: /Hồ sơ mới/i }));
     await user.type(
       screen.getByPlaceholderText(/Công nghệ thông tin/i),
       'Hồ sơ mới test',

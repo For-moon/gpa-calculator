@@ -595,7 +595,7 @@ describe('SemesterTabs & CourseList', () => {
     expect(screen.queryByText('Cấu trúc dữ liệu')).not.toBeInTheDocument();
 
     // Add a course in Học kỳ 1 (newly added course expands automatically)
-    await user.click(screen.getByRole('button', { name: /\+ Thêm môn/i }));
+    await user.click(screen.getByRole('button', { name: /Thêm môn/i }));
     expect(screen.getByText('Môn học mới')).toBeInTheDocument();
     expect(screen.getByLabelText('Tên môn học')).toHaveValue('Môn học mới');
 
@@ -620,11 +620,11 @@ describe('SemesterTabs & CourseList', () => {
       screen.getByRole('button', { name: 'Di chuyển học kỳ lên trước' }),
     );
 
-    // Add a new semester via + Thêm kỳ
-    await user.click(screen.getByRole('button', { name: /\+ Thêm kỳ/i }));
+    // Add a new semester via Thêm kỳ
+    await user.click(screen.getByRole('button', { name: /^Thêm kỳ$/i }));
     const semInput = screen.getByLabelText('Tên học kỳ mới');
     await user.type(semInput, 'Học kỳ hè');
-    await user.click(screen.getByRole('button', { name: 'Thêm kỳ' }));
+    await user.click(screen.getByRole('button', { name: 'Tạo kỳ' }));
 
     expect(screen.getByRole('tab', { name: /Học kỳ hè/i })).toBeInTheDocument();
 
@@ -657,7 +657,7 @@ describe('SemesterTabs & CourseList', () => {
 
     expect(screen.getByText('Chưa có học kỳ nào')).toBeInTheDocument();
     await user.click(
-      screen.getByRole('button', { name: /\+ Thêm học kỳ đầu tiên/i }),
+      screen.getByRole('button', { name: /Thêm học kỳ đầu tiên/i }),
     );
     expect(screen.getByRole('tab', { name: /Học kỳ 1/i })).toBeInTheDocument();
   });

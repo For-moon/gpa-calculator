@@ -176,7 +176,7 @@ export function TopBar({
               onClick={openCreateForm}
             >
               <Plus size={15} aria-hidden="true" />
-              <span>+ Hồ sơ mới</span>
+              <span>Hồ sơ mới</span>
             </button>
 
             <button

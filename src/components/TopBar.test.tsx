@@ -118,7 +118,7 @@ describe('TopBar', () => {
     renderTopBar();
 
     // Create new profile
-    await user.click(screen.getByRole('button', { name: /\+ Hồ sơ mới/i }));
+    await user.click(screen.getByRole('button', { name: /Hồ sơ mới/i }));
     const nameInput = screen.getByPlaceholderText(/Công nghệ thông tin/i);
     await user.type(nameInput, 'Hồ sơ Thạc sĩ');
     await user.click(screen.getByRole('button', { name: 'Tạo hồ sơ' }));

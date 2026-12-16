@@ -109,7 +109,7 @@ export function CourseList() {
               onClick={() => actions.addSemester('Học kỳ 1')}
             >
               <Plus size={14} aria-hidden="true" />
-              <span>+ Thêm học kỳ đầu tiên</span>
+              <span>Thêm học kỳ đầu tiên</span>
             </button>
             <button
               type="button"
@@ -177,7 +177,7 @@ export function CourseList() {
                 onClick={() => handleAddCourse(semester.id)}
               >
                 <Plus size={14} aria-hidden="true" />
-                <span>+ Thêm môn</span>
+                <span>Thêm môn</span>
               </button>
             </div>
 
